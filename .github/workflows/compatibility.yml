@@ -112,14 +112,9 @@ jobs:
           ./install-codex-linux.sh "${args[@]}"
 
   macos-check-only:
-    name: macOS ${{ matrix.mode }} (${{ matrix.arch }}) check-only
-    runs-on: macos-15
+    name: macOS install and update (x64 and arm64) check-only
+    runs-on: macos-26-intel
     timeout-minutes: 8
-    strategy:
-      fail-fast: false
-      matrix:
-        mode: [install, update]
-        arch: [x64, arm64]
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -130,17 +125,23 @@ jobs:
         shell: bash
         env:
           CODEX_TEST_UNAME_S: Darwin
-          CODEX_TEST_ARCH: ${{ matrix.arch }}
           CODEX_TEST_OS_VERSION: "15.0"
-          MODE: ${{ matrix.mode }}
         run: |
           set -euo pipefail
-          args=(--check-only --non-interactive)
-          if [ "$MODE" = "update" ]; then
-            args+=(--update)
-          fi
-          ./install-codex-unix.sh "${args[@]}"
-          ./install-codex-macos.sh "${args[@]}"
+          # Same deterministic simulations on one host, avoiding four runner queues.
+          for arch in x64 arm64; do
+            export CODEX_TEST_ARCH="$arch"
+            for mode in install update; do
+              echo "::group::macOS $mode ($arch)"
+              args=(--check-only --non-interactive)
+              if [ "$mode" = "update" ]; then
+                args+=(--update)
+              fi
+              ./install-codex-unix.sh "${args[@]}"
+              ./install-codex-macos.sh "${args[@]}"
+              echo "::endgroup::"
+            done
+          done
 
   windows:
     name: Windows PowerShell 5.1 (${{ matrix.runner }})
@@ -213,7 +214,9 @@ jobs:
 
       - name: Verify version output and PATH behavior
         shell: powershell
-        run: ./tests/test_windows_flow.ps1
+        run: |
+          ./tests/test_windows_flow.ps1
+          ./tests/test_browser_sources.ps1
 
       - name: Simulate supported and unsupported Windows plans
         shell: powershell

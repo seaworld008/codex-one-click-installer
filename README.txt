@@ -1,6 +1,10 @@
 Codex / ChatGPT 跨平台一键安装器 v2
 =======================================
 
+Windows 首选天空 AI 多源整合包 Codex-Browser-Windows.zip，解压运行 Install.cmd。
+默认完全访问，第三方模型请求发往天空 AI。注册 https://api.skyai.icu/register ，密钥 https://api.skyai.icu/keys 。
+如需更换密钥，运行 Configure-API.cmd。下文适用于跨平台基础包。
+
 这是社区维护的便捷包装器，不是 OpenAI 官方安装器。
 脚本调用 OpenAI 官方 Codex standalone 安装器，不重新打包 Codex，也不内置 EXE。
 

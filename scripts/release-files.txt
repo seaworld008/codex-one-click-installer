@@ -9,8 +9,10 @@ SUPPORT.md
 VERSION
 Windows双击安装Codex.cmd
 Windows双击更新Codex.cmd
+docs/browser-kit.md
 docs/configuration.md
 docs/migration-v2.md
+docs/skyai.md
 docs/troubleshooting.md
 install-codex-linux.sh
 install-codex-macos.sh

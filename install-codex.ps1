@@ -10,6 +10,7 @@ param(
     [ValidateSet("auto", "official", "github")]
     [string]$NetworkMode = "auto",
     [string]$Release = "latest",
+    [switch]$DesktopOnly,
     [switch]$InstallDesktopApp,
     [switch]$RequireDesktopApp,
     [switch]$InstallDevTools,
@@ -411,6 +412,7 @@ function Show-Plan {
     Write-Step "系统与执行计划"
     Write-Line "系统：$($OsInfo.Caption) $($OsInfo.Version)" White
     Write-Line "架构：$Architecture" White
+    if ($DesktopOnly) { Write-Line "仅安装 ChatGPT desktop app，保留已有 CLI。" White; return }
     Write-Line "操作：Codex CLI $ActionName" White
     Write-Line "CLI 安装方式：$CliMethod" White
     Write-Line "网络模式：$NetworkMode" White
@@ -1448,6 +1450,7 @@ function Remove-DownloadedArtifacts {
     }
 }
 
+if ($DesktopOnly) { $RequireDesktopApp = $true }
 $desktopRequested = ([bool]$InstallDesktopApp -or [bool]$RequireDesktopApp)
 $desktopUnsupportedReason = $null
 $osInfo = $null
@@ -1500,7 +1503,7 @@ try {
         Write-Line "日志目录：$script:WorkDir" DarkGray
     }
 
-    if ($CliMethod -eq "standalone" -or $VerifyDownloads) {
+    if ((-not $DesktopOnly -and $CliMethod -eq "standalone") -or $VerifyDownloads) {
         $script:BootstrapPath = Join-Path $script:WorkDir ("official-bootstrap-" + [guid]::NewGuid().ToString("N") + ".ps1")
         Download-OfficialBootstrap -OutFile $script:BootstrapPath
         Write-Success "bootstrap 来源：$(if ($script:BootstrapSource -eq 'github') { 'OpenAI GitHub Release' } else { 'OpenAI CDN' })"
@@ -1508,6 +1511,8 @@ try {
 
     if ($CheckOnly) {
         Write-Success "CheckOnly + VerifyDownloads 完成：官方 bootstrap 已下载并验证，但未执行任何安装。"
+    } elseif ($DesktopOnly) {
+        Install-DesktopApp -Architecture $architecture
     } else {
         if ($InstallDevTools) {
             try {

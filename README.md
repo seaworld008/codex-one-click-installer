@@ -6,6 +6,18 @@
 [![License: MIT](https://img.shields.io/github/license/seaworld008/codex-one-click-installer)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2ea44f)](#支持范围)
 
+## 首选接入 · [天空 AI](https://api.skyai.icu/home)
+
+**[下载 Windows 自适应安装包](https://github.com/seaworld008/codex-one-click-installer/releases/latest/download/Codex-Browser-Windows.zip)** · [注册](https://api.skyai.icu/register) · [创建密钥](https://api.skyai.icu/keys) · [新手指南与一键换密钥](docs/skyai.md)
+
+- **性价比** · 默认使用 GPT-6.2 Sol 编程与审查。按实际使用频率选择按量或月卡，给不同项目设置独立密钥限额，在[使用记录](https://api.skyai.icu/usage)核对成本。
+- **安装与连接稳定性** · 自动比较国内外下载源，单源失败自动切换。锁定依赖、校验摘要，安装时检查模型目录与 Responses 路由。[查看方案和排错](docs/browser-kit.md)。
+- **一键开始** · 完整解压，双击 **Install.cmd**。新用户输入天空 AI 密钥即可初始化。无需把密钥写进命令、仓库或 TOML。已有登录默认保留。
+
+> **请先了解权限** · Windows 整合包默认开启 Codex 完全访问，可联网、读写工作区外文件、免逐次确认执行命令。请只在可信环境中使用。天空 AI 是独立第三方服务，接入后模型请求发送至天空 AI 及其上游。请先核对[条款与隐私说明](https://api.skyai.icu/legal/privacy)。ChatGPT 桌面登录与扩展授权单独完成。
+
+## 跨平台基础安装器
+
 面向 Windows、macOS 和 Linux 的中文 Codex CLI 安装与更新入口，同时可选安装 ChatGPT 桌面应用和常用开发工具。
 
 本项目是社区维护的便捷包装器，不是 OpenAI 官方安装器，也不代表 OpenAI。它不重新打包 Codex CLI，不内置来源不明的二进制，而是调用 [OpenAI 官方 Codex CLI 安装器](https://learn.chatgpt.com/docs/codex/cli)；产品能力、账号可用性和系统要求以官方文档为准。
@@ -322,6 +334,7 @@ NO_PROXY
 
 - `codex-one-click-installer-vX.Y.Z.zip`
 - `codex-one-click-installer-vX.Y.Z.tar.gz`
+- `Codex-Browser-Windows.zip`（独立 Windows 整合包）
 - `SHA256SUMS`
 - SPDX JSON SBOM
 
