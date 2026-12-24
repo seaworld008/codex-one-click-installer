@@ -12,6 +12,7 @@ assert.match(readFileSync(join(process.env.USERPROFILE,'.kit-test'),'utf8'), /is
 const token=randomUUID();
 const received=[];
 const server=createServer(async(req,res)=>{
+  if(req.headers.authorization!=='Bearer '+token){res.writeHead(401);res.end();return}
   if(req.url==='/v1/models'){
     res.writeHead(200,{'Content-Type':'application/json'});
     res.end(JSON.stringify({data:[{id:'gpt-6.2-sol'}]}));return;
@@ -53,6 +54,13 @@ try{
   });
   assert(result.includes('PASS Responses'));
   assert(!readFileSync(join(home,'config.toml'),'utf8').includes(token));
+  const configPath=join(home,'config.toml');
+  const prior=readFileSync(configPath,'utf8');
+  await assert.rejects(run('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',setup,'-ConfigureApi'],{
+    CODEX_KIT_BASE_URL:url,CODEX_KIT_API_KEY:randomUUID()
+  }),/401|403|密钥/);
+  assert.equal(readFileSync(configPath,'utf8'),prior);
+  console.log('PASS rejected replacement key preserved existing provider');
   const out=await run(process.env.ComSpec,['/d','/c','codex','exec','--ephemeral','--skip-git-repo-check','KIT_TEST']);
   assert(received.length>0 && received.every(Boolean) && out.includes('KIT_OK'));
   console.log('PASS Codex -> local Responses endpoint, DPAPI token, model, streamed reply');
