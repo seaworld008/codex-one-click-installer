@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex 浏览器一键安装"
+  short_description: "在 Windows 安装 Codex、ChatGPT 和 Chrome 自动化工具并验证点击"
+  default_prompt: "用 $codex-browser-setup 安装并验证本机 Codex、ChatGPT 和 Chrome DevTools MCP。"

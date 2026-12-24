@@ -118,6 +118,14 @@ jobs:
             echo "RELEASE_BASENAME=codex-one-click-installer-v${version}"
           } >> "$GITHUB_ENV"
 
+      - name: Read immutable browser skill sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: seaworld008/Commonly-used-high-value-skills
+          ref: 7fa68b67d82e9ae4fb3fcef22f9a70fa043a11f4
+          path: .browser-sources
+
       - name: Build and verify release assets from immutable tag
         shell: bash
         run: |
@@ -127,6 +135,10 @@ jobs:
           test -f "dist/${RELEASE_BASENAME}.tar.gz"
           test -f "dist/${RELEASE_BASENAME}.spdx.json"
           test -f dist/SHA256SUMS
+          python3 scripts/build-browser-kit.py --skills-repo .browser-sources
+          cat dist/Codex-Browser-Windows.zip.sha256 >> dist/SHA256SUMS
+          rm dist/Codex-Browser-Windows.zip.sha256
+          (cd dist && sha256sum -c SHA256SUMS)
           python3 scripts/verify-release-assets.py \
             --local-dir dist \
             --basename "$RELEASE_BASENAME"
@@ -242,10 +254,12 @@ jobs:
             "dist/${RELEASE_BASENAME}.zip" \
             "dist/${RELEASE_BASENAME}.tar.gz" \
             "dist/${RELEASE_BASENAME}.spdx.json" \
+            "dist/Codex-Browser-Windows.zip" \
             "dist/SHA256SUMS" \
             --draft \
             --verify-tag \
             --title "Codex one-click installer ${RELEASE_TAG}" \
+            --notes-file docs/release-notes.md \
             --generate-notes
           verify_remote_tag
           created_state="$(query_release_state)"
@@ -432,6 +446,7 @@ jobs:
           test "$remote_commit" = "$RELEASE_EVENT_COMMIT"
 
           provenance_payloads=(
+            "Codex-Browser-Windows.zip"
             "${RELEASE_BASENAME}.zip"
             "${RELEASE_BASENAME}.tar.gz"
             "${RELEASE_BASENAME}.spdx.json"

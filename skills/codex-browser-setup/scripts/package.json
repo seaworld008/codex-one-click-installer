@@ -1,0 +1,10 @@
+{
+  "name": "codex-browser-setup",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "chrome-devtools-mcp": "1.17.0",
+    "agent-browser": "0.45.1",
+    "@playwright/mcp": "0.0.88"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strictly verify and compare the four public release assets."""
+"""Strictly verify and compare the five public release assets."""
 
 from __future__ import annotations
 
@@ -33,6 +33,7 @@ def expected_names(basename: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
         f"{basename}.zip",
         f"{basename}.tar.gz",
         f"{basename}.spdx.json",
+        "Codex-Browser-Windows.zip",
     )
     return payloads, (*payloads, "SHA256SUMS")
 
@@ -85,7 +86,7 @@ def verify_directory(root: Path, basename: str) -> dict[str, str]:
             raise VerificationError(f"duplicate SHA256SUMS record: {filename}")
         records[filename] = digest
     if set(records) != set(payloads) or len(records) != len(payloads):
-        raise VerificationError("SHA256SUMS must bind exactly the three payload assets")
+        raise VerificationError("SHA256SUMS must bind exactly the four payload assets")
 
     for filename in payloads:
         actual_digest = sha256(root / filename)

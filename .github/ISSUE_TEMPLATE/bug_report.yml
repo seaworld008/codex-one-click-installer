@@ -40,6 +40,7 @@ body:
     attributes:
       label: 运行入口
       options:
+        - Windows 整合包 Install.cmd / Configure-API.cmd（请勿提供密钥）
         - Windows双击安装Codex.cmd
         - Windows双击更新Codex.cmd
         - install-codex.ps1

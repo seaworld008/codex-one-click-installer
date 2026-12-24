@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_VERSION = "2.1.1"
+EXPECTED_VERSION = "2.2.0"
 CHECKOUT_V7_0_1 = "3d3c42e5aac5ba805825da76410c181273ba90b1"
 ATTEST_V4_2_2 = "1e69f48acb82d1966a394da916b4c1698aa569d6"
 ACTIONLINT_V1_7_12 = "914e7df21a07ef503a81201c76d2b11c789d3fca"
@@ -30,8 +30,10 @@ EXPECTED_RELEASE_FILES = [
     "VERSION",
     "Windows双击安装Codex.cmd",
     "Windows双击更新Codex.cmd",
+    "docs/browser-kit.md",
     "docs/configuration.md",
     "docs/migration-v2.md",
+    "docs/skyai.md",
     "docs/troubleshooting.md",
     "install-codex-linux.sh",
     "install-codex-macos.sh",
@@ -1346,7 +1348,8 @@ class ReleaseAssetVerificationTests(unittest.TestCase):
             self.write_fixture(local)
             shutil.copytree(local, downloaded)
             records = self.assets.verify_directory(local, self.BASENAME)
-            self.assertEqual(len(records), 3)
+            self.assertEqual(len(records), 4)
+            self.assertIn("Codex-Browser-Windows.zip", records)
             self.assets.compare_directories(local, downloaded, self.BASENAME)
 
     def test_file_list_checksum_and_symlink_fail_closed(self) -> None:
