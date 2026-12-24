@@ -113,7 +113,7 @@ jobs:
 
   macos-check-only:
     name: macOS install and update (x64 and arm64) check-only
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 8
     steps:
       - name: Check out source
